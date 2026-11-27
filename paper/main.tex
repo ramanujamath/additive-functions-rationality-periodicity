@@ -1,0 +1,626 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rme}{\mathrm{e}}
+\newcommand{\Sbig}{S_{>}}
+
+\title{Rationality and periodicity for additive arithmetic functions}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $b\ge2$ be an integer and let $f$ be an integer-valued \emph{additive} function: $f(mn)=f(m)+f(n)$ whenever $m$ and $n$ are coprime. Assume that the values $f(p)$ at primes are bounded and that
+\[
+\sum_p\sum_{k\ge2}\frac{|f(p^k)-f(p^{k-1})|}{p^k}<\infty .
+\]
+We prove that the number $\sum_{n\ge1}f(n)b^{-n}$ is rational if and only if $f$ is periodic. Equivalently, a Lambert series $\sum_{p,k}a_{p,k}/(b^{p^k}-1)$ over prime powers, with integer coefficients satisfying the same bounds, is rational exactly when only finitely many coefficients are nonzero. The coefficients at higher prime powers may have either sign and may be unbounded, and no rate of convergence is imposed on the sum above. As a consequence, for each base $b$ the numbers $\sum_n\omega(n)b^{-n}$ and $\sum_n\Omega_r(n)b^{-n}$ ($r=1,2,\dots$), where $\omega(n)$ counts distinct prime factors and $\Omega_r(n)=\sum_pv_p(n)^r$, are linearly independent over $\Q$ together with $1$. When $\sum_pf(p)^2/p$ converges, the proof is a local argument, one prime at a time. When it diverges, we use the quantitative correlation theorem of Tao and Ter\"av\"ainen together with their ``prime cube'' construction; the new steps handle signed and unbounded coefficients at higher prime powers.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Additive arithmetic functions; Lambert series; irrationality; linear independence; correlations of multiplicative functions.
+
+\noindent\textbf{MSC 2020.} Primary 11J72; Secondary 11A25.
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{Background}
+A \emph{Lambert series} in base $b$ is a sum $\sum_m c_m/(b^m-1)$; expanding each term as a geometric series turns it into $\sum_nF(n)b^{-n}$ with $F(n)=\sum_{m\mid n}c_m$. So the rationality of a Lambert series is a question about the coefficients $F(n)$ and divisibility. Erd\H{o}s \cite[p.~222]{Erdos} proved an irrationality theorem for positive Lambert series supported on pairwise coprime exponents whose reciprocals have convergent sum. Luca and Tachiya \cite[Theorem~1.1]{LucaTachiya} treated eventually periodic rational coefficients, and Duverney and Tachiya \cite[Corollary~1.2]{DuverneyTachiya} proved linear independence results for certain multiplicatively generated supports.
+
+A famous special case is the number
+\[
+\sum_{n\ge1}\frac{\omega(n)}{2^n}=\sum_p\frac{1}{2^p-1}=0.5169428\ldots,
+\]
+where $\omega(n)$ is the number of distinct prime factors of $n$. Pratt \cite[Theorem~1.3]{Pratt} proved that it is irrational under a quantitative form of the prime $k$-tuples conjecture, and Tao and Ter\"av\"ainen \cite[Theorem~1.3]{TT} then proved this unconditionally. In \cite[Section~1.3]{TT} they indicate how to extend the argument to other bases and to the number of prime factors counted with multiplicity.
+
+This paper proves a classification: for a broad class of additive functions $f$, the number $\sum_nf(n)b^{-n}$ is rational exactly when $f$ is periodic. The values $f(p)$ at primes may be any bounded integers, and the increments at higher prime powers may be signed and unbounded, subject only to an absolute summability condition. The proof uses the Tao--Ter\"av\"ainen correlation theorem and their prime-cube argument; the new steps deal with signed contributions in the ``local'' case and remove large prime powers without any bound on their coefficients.
+
+\subsection{Notation}
+We write $\N=\{1,2,\dots\}$; $\Z$ and $\Q$ are the integers and rationals. Throughout, $b\ge2$ is a fixed integer (the base), $p$ and $q$ denote primes, and $k$ is a positive integer. For $n\in\N$, $v_p(n)$ is the exponent of $p$ in $n$, and $\omega(n)=\sum_{p\mid n}1$. A \emph{proper prime power} is $p^k$ with $k\ge2$. An arithmetic function $f:\N\to\Z$ is \emph{additive} if $f(mn)=f(m)+f(n)$ whenever $\gcd(m,n)=1$, and \emph{periodic} if there is $M\in\N$ with $f(n+M)=f(n)$ for all $n\ge1$. Empty sums are $0$.
+
+Other notation: $\log$ is the natural logarithm and $\log_jx$ its $j$-fold iterate (so $\log_3x=\log\log\log x$), used only for large $x$; $\lfloor x\rfloor$ and $\lceil x\rceil$ are the floor and ceiling; $\one_{\mathcal A}$ is the indicator of a condition or event $\mathcal A$; $e(t)=\exp(2\pi it)$ for real $t$, and $\rme=\exp(1)$. For $V\ge0$, $U=O(V)$ and $U\ll V$ mean $|U|\le cV$ for a constant $c$; subscripts record what $c$ may depend on. $U=o(V)$ means $U/V\to0$. $\EE$ is expectation and $\PP$ probability; for a random variable $W$, $\|W\|_2=(\EE|W|^2)^{1/2}$; for a bounded function $\psi$ on $\Z$, $\|\psi\|_\infty=\sup_n|\psi(n)|$. A sum over $j\bmod q$ runs over a complete residue system modulo $q$.
+
+\subsection{Results}
+An integer array $a=(a_{p,k})$, indexed by primes $p$ and integers $k\ge1$, is \emph{admissible} if, for some integer $C\ge1$,
+\begin{equation}\label{eq:admissible}
+|a_{p,1}|\le C\ \text{ for every }p,\qquad S:=\sum_p\sum_{k\ge2}\frac{|a_{p,k}|}{p^k}<\infty .
+\end{equation}
+Its \emph{support} is the set of pairs $(p,k)$ with $a_{p,k}\ne0$. Define
+\[
+\cL_b(a)=\sum_p\sum_{k\ge1}\frac{a_{p,k}}{b^{p^k}-1}.
+\]
+The series converges absolutely: the terms with $k=1$ are bounded by $C/(b^p-1)$, and since $m/(b^m-1)\le1$ for $m\ge1$, the terms with $k\ge2$ are bounded by $|a_{p,k}|/p^k$.
+
+\begin{theorem}\label{thm:main}
+For every admissible integer array $a$, the number $\cL_b(a)$ is rational if and only if $a$ has finite support.
+\end{theorem}
+
+The array $a$ is the same thing as an additive function. Given $a$, put
+\[
+f(n)=\sum_p\sum_{k=1}^{v_p(n)}a_{p,k}=\sum_{p,k}a_{p,k}\one_{p^k\mid n},\qquad f(1)=0;
+\]
+conversely $a_{p,k}=f(p^k)-f(p^{k-1})$ recovers $a$ from $f$ (with $f(p^0)=f(1)=0$). We call $a_{p,k}$ the \emph{increments} of $f$. Expanding each $1/(b^{p^k}-1)=\sum_{m\ge1}b^{-mp^k}$ gives
+\begin{equation}\label{eq:lambert}
+\cL_b(a)=\sum_{n\ge1}\frac{f(n)}{b^n};
+\end{equation}
+the rearrangement is justified by the growth bound \eqref{eq:growth} below.
+
+\begin{corollary}\label{cor:periodic}
+Let $f$ be an integer-valued additive function whose increments satisfy \eqref{eq:admissible}. Then $\sum_{n\ge1}f(n)b^{-n}\in\Q$ if and only if $f$ is periodic.
+\end{corollary}
+
+For $r\in\N$ let $\Omega_r(n)=\sum_pv_p(n)^r$. In particular $\Omega_1=\Omega$ is the number of prime factors counted with multiplicity.
+
+\begin{corollary}\label{cor:independence}
+For every $m\in\N$, the numbers
+\[
+1,\qquad \sum_{n\ge1}\frac{\omega(n)}{b^n},\qquad \sum_{n\ge1}\frac{\Omega_1(n)}{b^n},\quad\dots,\quad\sum_{n\ge1}\frac{\Omega_m(n)}{b^n}
+\]
+are linearly independent over $\Q$.
+\end{corollary}
+
+Bounded increments satisfy \eqref{eq:admissible}, since $\sum_{p}\sum_{k\ge2}p^{-k}<\infty$. The hypothesis also allows unbounded higher increments, for instance $|a_{p,k}|\le C_1p^{\alpha(k-1)}$ with fixed $\alpha<1$ (the sum over $k\ge2$ at $p$ is then $O(p^{\alpha-2})$), and every polynomial in $k$, as needed for Corollary~\ref{cor:independence}. More generally, Theorem~\ref{thm:main} determines all rational linear relations among admissible Lambert values (Proposition~\ref{prop:relations}).
+
+\subsection{Strategy}
+The proof splits according to the size of
+\[
+A(X)=\sum_{p\le X}\frac{a_{p,1}^2}{p}.
+\]
+\begin{itemize}
+\item \emph{$A(X)$ bounded} (Section~\ref{sec:summable}). Then $\sum_{p,k}|a_{p,k}|/p^k<\infty$, and rationality can be tested one prime at a time: averaging over residues modulo high powers of $p$ shows that $d(b-1)\sum_ka_{p,k}/(b^{p^k}-1)$ is an integer for each $p$, where $d$ is a denominator of $\cL_b(a)$. Size considerations then force the coefficients to vanish.
+\item \emph{$A(X)\to\infty$} (Sections~\ref{sec:correlations}--\ref{sec:contradiction}). Here we follow Tao and Ter\"av\"ainen. Rationality forces a certain weighted alternating sum of values $f(n+r)$, over a carefully chosen set of shifts $r$, to be nearly an integer for almost all $n$ in a suitable progression (a ``phase concentration''). After removing large prime powers (which occur rarely) and fixing the contribution of small primes by the choice of progression, this phase is a sum of nearly independent contributions $X_p$ from the primes, and its variance tends to infinity because $A(X)\to\infty$. A comparison with an independent model, using the correlation theorem to control the largest primes, then contradicts the phase concentration.
+\end{itemize}
+Section~\ref{sec:consequences} proves the corollaries.
+
+%======================================================================
+\section{The summable case}\label{sec:summable}
+%======================================================================
+
+Put $S_p=\sum_{k\ge2}|a_{p,k}|/p^k$, so that $\sum_pS_p=S$. For every $n\in\N$,
+\begin{equation}\label{eq:growth}
+|f(n)|\le C\,\omega(n)+nS\ll_{C,S}n .
+\end{equation}
+Indeed, every proper prime power $p^k$ dividing $n$ is at most $n$, so $|a_{p,k}|\le n|a_{p,k}|/p^k$; the same bound holds for the sum of the absolute values of all the coefficients contributing to $f(n)$. Multiplying by $b^{-n}$ and summing justifies \eqref{eq:lambert}.
+
+Suppose that $\cL_b(a)=\ell/d$ with $\ell\in\Z$ and $d\in\N$. Multiplying numerator and denominator by $b-1$ if necessary, we may assume that $(b-1)\mid d$. Multiplying \eqref{eq:lambert} by $db^n$ and subtracting the finite sum over $m\le n$ shows that
+\begin{equation}\label{eq:Tn}
+T(n):=d\sum_{h\ge1}b^{-h}f(n+h)\in\Z\qquad(n\ge0).
+\end{equation}
+
+\begin{proposition}\label{prop:summable}
+Suppose that $a$ is admissible and $\sum_pa_{p,1}^2/p<\infty$. If $\cL_b(a)$ is rational, then $a$ has finite support.
+\end{proposition}
+
+\begin{proof}
+Since the coefficients are integers, $|a_{p,1}|\le a_{p,1}^2$, so \eqref{eq:admissible} gives $\sum_{p,k}|a_{p,k}|/p^k<\infty$.
+
+\emph{A periodic kernel.} For $m\in\N$ define the $m$-periodic function
+\[
+\Theta_m(n)=\sum_{h\ge1}b^{-h}\one_{m\mid n+h}.
+\]
+If $h_0\in\{1,\dots,m\}$ is the least $h$ with $m\mid n+h$, then $\Theta_m(n)=b^{-h_0}/(1-b^{-m})$; so the values of $\Theta_m$ on a complete residue system are $b^j/(b^m-1)$, $0\le j<m$, and its mean is $1/(m(b-1))$. Since $f(n+h)=\sum_{p,k}a_{p,k}\one_{p^k\mid n+h}$, we have $T(n)=d\sum_{p,k}a_{p,k}\Theta_{p^k}(n)$. For $z\ge2$ let
+\[
+T_z(n)=d\sum_{p^k\le z}a_{p,k}\Theta_{p^k}(n).
+\]
+
+\emph{Step 1: $T_z$ approximates $T$ on average.} We claim
+\begin{equation}\label{eq:Tz}
+\limsup_{N\to\infty}\frac1N\sum_{n=1}^N|T(n)-T_z(n)|\le3d\sum_{p^k>z}\frac{|a_{p,k}|}{p^k}.
+\end{equation}
+Split the sum over $h$ in $T(n)$ at $h=N$. For $h\le N$ and $n\le N$, every $p^k$ dividing $n+h$ is at most $2N$, and the proportion of $n\le N$ with $p^k\mid n+h$ is at most $1/p^k+1/N\le3/p^k$; summing with weights $b^{-h}|a_{p,k}|$ and using $\sum_hb^{-h}\le1$ gives the right side of \eqref{eq:Tz}. For $h>N$, the coefficients contributing to $f(n+h)$ have absolute sum at most $C\omega(n+h)+(n+h)S$ by \eqref{eq:growth}, so this part is $O_{b,C,d,S}(Nb^{-N})$, uniformly in $z$.
+
+\emph{Step 2: a local random model.} Fix a prime $p$ and let $U_p$ be a random $p$-adic integer: choose independent digits uniform in $\{0,\dots,p-1\}$ and use the first $k$ digits as the residue of $U_p$ modulo $p^k$. The random variable
+\[
+G_p=d\sum_{k\ge1}a_{p,k}\Theta_{p^k}(U_p)
+\]
+converges absolutely almost surely and in mean, since the expected sum of the absolute values of its terms is $d\sum_k|a_{p,k}|/(p^k(b-1))<\infty$. Let
+\[
+\varphi_p=\EE\,e(G_p),\qquad \varphi_{p,z}=\EE\,e\Bigl(d\sum_{p^k\le z}a_{p,k}\Theta_{p^k}(U_p)\Bigr).
+\]
+By the Chinese remainder theorem, as $n$ runs over a long interval its residues modulo the various prime powers become independent and uniform, so
+\[
+\lim_{N\to\infty}\frac1N\sum_{n=1}^Ne(T_z(n))=\prod_{p\le z}\varphi_{p,z}.
+\]
+Since $T(n)\in\Z$ we have $e(T(n))=1$, and $|e(s)-e(t)|\le2\pi|s-t|$; so by \eqref{eq:Tz} these products tend to $1$ as $z\to\infty$. For each fixed $p$, $\varphi_{p,z}\to\varphi_p$, and all factors have modulus at most $1$; hence $|\varphi_p|=1$. Equality in the triangle inequality $|\EE e(G_p)|\le1$ forces $e(G_p)$ to equal a fixed unit complex number $\lambda_p$ almost surely.
+
+\emph{Step 3: identifying $\lambda_p$.} Put $F_p=\sum_{k\ge1}a_{p,k}/(b^{p^k}-1)$. Fix $L\in\N$ and $r\in\{0,1\}$, and condition on $U_p\equiv r\pmod{p^L}$. For $k\le L$ the value $\Theta_{p^k}(U_p)$ is then $b^r/(b^{p^k}-1)$, so the first $L$ terms of $G_p$ equal $db^r\sum_{k\le L}a_{p,k}/(b^{p^k}-1)$. For $k>L$, averaging over the $p^{k-L}$ lifts gives
+\[
+\EE\bigl(\Theta_{p^k}(U_p)\,\big|\,U_p\equiv r\ (\mathrm{mod}\ p^L)\bigr)=p^{L-k}\,\frac{b^r}{b^{p^L}-1}.
+\]
+So the conditional mean absolute value of the remaining terms is at most
+\[
+\frac{db^rp^L}{b^{p^L}-1}\sum_{k>L}\frac{|a_{p,k}|}{p^k}\le\frac{db^rp^LS_p}{b^{p^L}-1}\longrightarrow0\qquad(L\to\infty).
+\]
+Letting $L\to\infty$ gives $\lambda_p=e(dF_p)=e(dbF_p)$, and therefore
+\begin{equation}\label{eq:localint}
+d(b-1)F_p\in\Z\qquad\text{for every prime }p.
+\end{equation}
+
+\emph{Step 4: large primes.} The function $x/(b^x-1)$ decreases for $x>0$. Hence, for $L\ge1$,
+\begin{equation}\label{eq:tailbound}
+\sum_{k>L}\frac{|a_{p,k}|}{b^{p^k}-1}\le\sum_{k>L}\frac{|a_{p,k}|}{p^k}\cdot\frac{p^{L+1}}{b^{p^{L+1}}-1}\le\frac{S_p\,p^{L+1}}{b^{p^{L+1}}-1}.
+\end{equation}
+In particular $|F_p|\le C/(b^p-1)+S_pp^2/(b^{p^2}-1)\ll_{b,C,S}b^{-p}$, so \eqref{eq:localint} forces $F_p=0$ for all sufficiently large $p$. For such a $p$, suppose some $a_{p,k}\ne0$ and let $k_0$ be the least such $k$. Its term has absolute value at least $b^{-p^{k_0}}$, while by \eqref{eq:tailbound} the later terms have total absolute value at most $2S_pp^{k_0+1}b^{-p^{k_0+1}}$. The ratio is at most $2Sp^{k_0+1}b^{-(p-1)p^{k_0}}$, which tends to $0$ as $p\to\infty$ uniformly in $k_0\ge1$. So $F_p\ne0$ for large $p$ unless all $a_{p,k}$ vanish; hence all coefficients at sufficiently large primes vanish.
+
+\emph{Step 5: the remaining primes.} Fix one of the finitely many remaining primes $p$ and put $d'=d(b-1)$. For $k\le L$, $b^{p^k}-1$ divides $b^{p^L}-1$ (because $p^k\mid p^L$). So \eqref{eq:localint} shows that
+\[
+d'\bigl(b^{p^L}-1\bigr)\sum_{k>L}\frac{a_{p,k}}{b^{p^k}-1}
+\]
+is an integer. By \eqref{eq:tailbound} its absolute value is at most $d'S_pp^{L+1}(b^{p^L}-1)/(b^{p^{L+1}}-1)$, which tends to $0$ as $L\to\infty$. So these tails vanish for all large $L$, and subtracting consecutive tails shows that $a_{p,k}=0$ for all large $k$. Hence the support is finite.
+\end{proof}
+
+%======================================================================
+\section{Correlations of weighted large-prime counts}\label{sec:correlations}
+%======================================================================
+
+This section derives Proposition~\ref{prop:covariance} from the Tao--Ter\"av\"ainen correlation theorem. Only Proposition~\ref{prop:covariance} is used later.
+
+\subsection{Removing a set of large primes}
+
+\begin{lemma}\label{lem:equidist}
+Fix $0<\eta<1/4$. Let $X$ be large and let $\cB$ be any set of primes greater than $X^\eta$. Define
+\[
+g_\cB(n)=\one_{\text{no prime of }\cB\text{ divides }n},\qquad \delta_\cB(N)=\frac1N\sum_{N<n\le2N}g_\cB(n).
+\]
+Uniformly for $X^{2/5}\le N\le X$, integers $a_0$ and $r\ge1$,
+\begin{equation}\label{eq:equidist}
+\sum_{\substack{N<n\le2N\\ n\equiv a_0\ (\mathrm{mod}\ r)}}g_\cB(n)=\delta_\cB(N)\frac Nr+O_\eta\Bigl(\frac{N}{\log X}\Bigr),
+\end{equation}
+with an implied constant independent of $\cB$, $a_0$ and $r$.
+\end{lemma}
+
+\begin{proof}
+Primes above $2N$ do not affect the sums. Suppose first that $r<N^\eta$. Every relevant prime exceeds $X^\eta\ge N^\eta>r$, so it is coprime to $r$. Let $\cD$ be the set of squarefree integers at most $2N$ all of whose prime factors lie in $\cB$ (including $1$), and let $\mu$ be the M\"obius function ($\mu(1)=1$, $\mu(d)=(-1)^j$ if $d$ is a product of $j$ distinct primes, and $\mu(d)=0$ otherwise). Inclusion--exclusion gives $g_\cB(n)=\sum_{d\mid n,\,d\in\cD}\mu(d)$ for $n\le2N$. For each $d\in\cD$, the number of $n\in(N,2N]$ divisible by $d$ is $N/d+O(1)$, and with the extra condition $n\equiv a_0\pmod r$ it is $N/(dr)+O(1)$, since $\gcd(d,r)=1$. So the two sides of \eqref{eq:equidist} differ by $O(|\cD|)$. Every element of $\cD$ is free of prime factors up to $N^\eta$, so the standard upper-bound sieve \cite[Chapter~3]{MV} gives $|\cD|\ll_\eta N/\log N$, and $\log N\ge\frac25\log X$.
+
+If $r\ge N^\eta$, both sides apart from the error term are $O(N/r+1)=O_\eta(N/\log X)$.
+\end{proof}
+
+\subsection{The Tao--Ter\"av\"ainen correlation theorem}
+A function $g:\N\to\mathbb C$ is \emph{$1$-bounded} if $|g(n)|\le1$ for all $n$, and \emph{multiplicative} if $g(mn)=g(m)g(n)$ whenever $\gcd(m,n)=1$. We use the ``equidistributed'' case of \cite[Theorem~3.1]{TT}, in the following form.
+
+\begin{theorem}[Tao--Ter\"av\"ainen]\label{thm:TT}
+There is an absolute constant $c>0$ with the following property. Let $X$ be large, and let $g_1,g_2$ be $1$-bounded multiplicative functions with $g_1$ real-valued. Assume that for all real $N\in[X^{2/5},X]$, all integers $a_0$ and all $r\in\N$,
+\[
+\sum_{\substack{N<n\le2N\\ n\equiv a_0\ (\mathrm{mod}\ r)}}g_1(n)=\delta_1(N)\frac Nr+O\Bigl(\frac N{\log X}\Bigr),\qquad \delta_1(N)=\frac1N\sum_{N<n\le2N}g_1(n),
+\]
+with a fixed implied constant, and that $g_1(p)=1$ for all primes $\exp((\log X)^{1/11})\le p\le\exp((\log X)^{1/10})$. Then there is a set $\cE\subset[\sqrt X,X]$ with $\frac{1}{\log X}\int_\cE\frac{dN}N\ll(\log X)^{-c}$ such that for all $N\in[\sqrt X,X]\setminus\cE$,
+\begin{equation}\label{eq:TT}
+\frac QN\sum_{\substack{N<n\le2N\\ n\equiv a_0\ (\mathrm{mod}\ Q)}}\bigl(g_1(n+u)-\delta_1(N)\bigr)g_2(n+v)\ll(\log X)^{-c},
+\end{equation}
+uniformly for $1\le Q\le(\log X)^c$, $0\le a_0<Q$, and distinct integers $u,v$ with $|u|,|v|\le(\log X)^c$.
+\end{theorem}
+
+(In \cite[Theorem~3.1]{TT} the error in the hypothesis is $O(N/L)$ for a parameter $L\in[1,\log X]$; we take $L$ a small constant multiple of $\log X$, which absorbs the fixed implied constant, and decrease $c$ if necessary.)
+
+\subsection{Weighted covariance}
+
+\begin{proposition}\label{prop:covariance}
+Fix $C\ge1$ and $0<\eta<1/4$. For integer weights $|w_p|\le C$ set
+\[
+V_X(n)=\sum_{X^\eta<p\le3X}w_p\one_{p\mid n},\qquad m_X(N)=\frac1N\sum_{N<n\le2N}V_X(n).
+\]
+There are a constant $\kappa>0$ and a set $\cE_X\subset[\sqrt X,X]$ with
+\begin{equation}\label{eq:exceptional}
+\frac1{\log X}\int_{\cE_X}\frac{dN}N\ll_{C,\eta}(\log X)^{-\kappa}
+\end{equation}
+such that, for $N\in[\sqrt X,X]\setminus\cE_X$,
+\begin{equation}\label{eq:covariance}
+\Bigl|\EE_{n\in\cI}\bigl(V_X(n+u)-m_X(N)\bigr)\bigl(V_X(n+v)-m_X(N)\bigr)\Bigr|\ll_{C,\eta}(\log X)^{-\kappa},
+\end{equation}
+where $\EE_{n\in\cI}$ is the average over $\cI=\{n:N<n\le2N,\ n\equiv a_0\pmod Q\}$. The estimate holds simultaneously for all $1\le Q\le(\log X)^\kappa$, $0\le a_0<Q$, and distinct $u,v$ with $|u|,|v|\le(\log X)^\kappa$. The set $\cE_X$ depends only on $X$ and the weights, not on $N,Q,a_0,u,v$.
+\end{proposition}
+
+\begin{proof}
+Take $c$ from Theorem~\ref{thm:TT}, decreased so that $c<1$, and put $J=\lceil(\log X)^{c/4}\rceil$ and $\kappa=c/8$.
+
+\emph{Grouping the primes.} By Mertens' theorem \cite[Chapter~2]{MV} the primes in $(X^\eta,3X]$ have reciprocal sum $O_\eta(1)$. Since each $1/p$ there is $o(1/J)$, we can split them greedily into $O_\eta(J)$ consecutive groups $\cB_\ell$, each with reciprocal sum $O_\eta(1/J)$. For each $\ell$ and each integer $j$ with $0<|j|\le C$, let
+\[
+\cB_{\ell,j}=\{p\in\cB_\ell:w_p=j\},\qquad g_{\ell,j}=g_{\cB_{\ell,j}},\qquad \widetilde V(n)=\sum_{\ell,j}j\bigl(1-g_{\ell,j}(n)\bigr).
+\]
+Thus $\widetilde V(n)$ counts, with weight $j$, the groups $\cB_{\ell,j}$ that contain at least one prime divisor of $n$, whereas $V_X(n)$ counts all such prime divisors. If $m_{\ell,j}(n)$ is the number of prime divisors of $n$ in $\cB_{\ell,j}$, then, since $m-\one_{m\ge1}\le\binom m2$,
+\begin{equation}\label{eq:pairs}
+|V_X(n)-\widetilde V(n)|\le C\sum_{\ell,j}\binom{m_{\ell,j}(n)}2 .
+\end{equation}
+Both $|V_X(n)|$ and $|\widetilde V(n)|$ are $O_{C,\eta}(1)$ for $n\le3X$, since such $n$ has at most $\log(3X)/\log(X^\eta)$ prime factors exceeding $X^\eta$.
+
+\emph{Replacing $V_X$ by $\widetilde V$.} For $|u|\le(\log X)^\kappa$, a product $d$ of two distinct primes divides $n+u$ for $O(N/d)$ values $n\in(N,2N]$ if $d\le3N$, and for none if $d>3N$. Summing \eqref{eq:pairs},
+\[
+\frac1N\sum_{N<n\le2N}|V_X(n+u)-\widetilde V(n+u)|\ll_{C,\eta}\sum_\ell\Bigl(\sum_{p\in\cB_\ell}\frac1p\Bigr)^2\ll_{C,\eta}J^{-1}.
+\]
+Restricting to $\cI$ multiplies this by at most $O(Q)$, since $|\cI|=N/Q+O(1)$; so the error on $\cI$ is $O_{C,\eta}(Q/J)$. Likewise the means of $V_X$ and $\widetilde V$ over $(N,2N]$ differ by $O_{C,\eta}(1/J)$.
+
+\emph{Applying Theorem~\ref{thm:TT}.} Each $g_{\ell,j}$ is real, $1$-bounded and multiplicative, satisfies the hypothesis of Theorem~\ref{thm:TT} by Lemma~\ref{lem:equidist}, and equals $1$ at all primes up to $X^\eta$, in particular on the range $[\exp((\log X)^{1/11}),\exp((\log X)^{1/10})]$. Apply \eqref{eq:TT} to every ordered pair $(g_{\ell,j},g_{\ell',j'})$, and also with $g_2=1$. There are $O_{C,\eta}(J^2)$ applications, and the union of their exceptional sets has normalized logarithmic measure $O_{C,\eta}(J^2(\log X)^{-c})=O_{C,\eta}((\log X)^{-c/2})$; this is $\cE_X$. Outside it, subtracting the estimate with $g_2=1$ (multiplied by the bounded mean $\delta$ of $g_2$) shows that each centred pair $(g_{\ell,j}-\delta_{\ell,j})(g_{\ell',j'}-\delta_{\ell',j'})$ has correlation $O((\log X)^{-c})$; passing from the normalization $Q/N$ to the average over $\cI$ costs $O(Q/N)$.
+
+\emph{Conclusion.} With $m_{\widetilde V}(N)$ the mean of $\widetilde V$ over $(N,2N]$, we have $\widetilde V(n)-m_{\widetilde V}(N)=-\sum_{\ell,j}j\bigl(g_{\ell,j}(n)-\delta_{\cB_{\ell,j}}(N)\bigr)$, so its centred pair correlation is $O_{C,\eta}(J^2(\log X)^{-c}+J^2Q/N)$. Replacing $\widetilde V$ by $V_X$ costs $O_{C,\eta}(Q/J+1/J)$ by the estimates above. Since $Q\le(\log X)^{c/8}$, $J\asymp(\log X)^{c/4}$ and $N\ge\sqrt X$, the total is $O_{C,\eta}((\log X)^{-c/8})$, and the exceptional set satisfies \eqref{eq:exceptional}.
+\end{proof}
+
+%======================================================================
+\section{The divergent case: parameters and the progression}\label{sec:parameters}
+%======================================================================
+
+The implication ``finite support $\Rightarrow$ rational'' in Theorem~\ref{thm:main} is immediate, since then $\cL_b(a)$ is a finite sum of rationals. Since $A(X)$ is nondecreasing, it is either bounded, which is Proposition~\ref{prop:summable}, or tends to infinity. In Sections~\ref{sec:parameters}--\ref{sec:contradiction} we assume that $\cL_b(a)$ is rational, so that \eqref{eq:Tn} holds, and that $A(X)\to\infty$, and we derive a contradiction.
+
+\subsection{Parameters and a cube of primes}
+Write $w_p=a_{p,1}$ and
+\[
+A=A(X),\qquad t=\log_3X,\qquad\beta=\frac{\log b}{\log2},\qquad\gamma=2\beta-1\ge1,\qquad\Lambda=\min\{A^{1/(2\gamma)},t^2\}.
+\]
+All implied constants in Sections~\ref{sec:parameters}--\ref{sec:contradiction} may depend on the fixed quantities $b,C,d,S$, and all limits are as $X\to\infty$. Set
+\begin{align*}
+K&=\lfloor\log\Lambda/\log2\rfloor, & B&=2^K, & H&=B^3, & P&=\lfloor\exp(B^2)\rfloor,\\
+\nu&=2\lceil A\rceil, & R&=X^{1/A^2}, & H_+&=\lceil(\log X)^2\rceil, & Y&=X^{1/100}.
+\end{align*}
+Then $\Lambda/2<B\le\Lambda$ and $B\to\infty$. Mertens' theorem gives $A\le C^2\log_2X+O_C(1)$, so $\log A\le t+O_C(1)$. We claim
+\begin{equation}\label{eq:limits}
+\frac{\log A}{B^\gamma}\to0,\qquad\frac{A}{B^\gamma}\to\infty,\qquad\bigl(A+\exp(c_*B^2)\bigr)b^{-H}\to0\quad(c_*>0\text{ fixed}).
+\end{equation}
+If $\Lambda=A^{1/(2\gamma)}$, then $B^\gamma>A^{1/2}/2^\gamma$ and $H>A^{3/(2\gamma)}/8$; if $\Lambda=t^2$, then $B^\gamma\ge t^2/2^\gamma$, $H>t^6/8$ and $A=O_C(\rme^t)$. In both cases the first and third limits follow; the second follows from $B^\gamma\le\Lambda^\gamma\le\sqrt A$. For large $X$ we also have $K<H<H_+$ and $P<R<Y<X^{1/2}$, because $B\le t^2$, $A\ll_C\log_2X$ and $A\to\infty$; in particular $\log P=o(\log R)$ and $1/A^2<1/100$. Finally
+\begin{equation}\label{eq:R2M}
+R^{2\nu}=X^{4/A+O(1/A^2)}=X^{o(1)}.
+\end{equation}
+
+\begin{lemma}[A cube of primes]\label{lem:cube}
+For all large $X$ there are integers $p_0,v_1,\dots,v_K$ such that the $2^K=B$ numbers
+\[
+p_\epsilon=p_0+\sum_{j=1}^K\epsilon_jv_j\qquad(\epsilon\in\{0,1\}^K)
+\]
+are distinct primes in $[P/2,P]$, with $|v_j|\le P/2$, and such that the integers
+\begin{equation}\label{eq:shifts}
+r_{\epsilon,h+K}=p_\epsilon(h+K)-s_\epsilon,\qquad s_\epsilon=\sum_{j=1}^Kj\epsilon_jv_j\qquad(\epsilon\in\{0,1\}^K,\ 1\le h\le H)
+\end{equation}
+are pairwise distinct.
+\end{lemma}
+
+\begin{proof}
+We follow the cube-counting argument of \cite[Lemma~5.2]{TT}, keeping track of the dependence on $K$. By Bertrand's postulate there is a prime $\ell$ with $8P<\ell<16P$. By the prime number theorem the primes in $[P/2,P]$ occupy a proportion $\alpha\gg1/\log P$ of $\Z/\ell\Z$. An \emph{affine $j$-cube} in $\Z/\ell\Z$ is a family $\bigl(x+\sum_{i=1}^j\epsilon_iy_i\bigr)_{\epsilon\in\{0,1\}^j}$. Choosing $x,y_1,\dots,y_K$ uniformly at random, the probability that the cube lies in the set of primes is at least $\alpha^{2^K}$. Indeed, if $c_j$ is this probability for $j$-cubes, then $c_0=\alpha$, and averaging over the last direction $y_j$ after fixing the others gives the average of the square of the density of an intersection of two translates, so $c_j\ge c_{j-1}^2$ by the Cauchy--Schwarz inequality.
+
+Each coincidence between two distinct vertices, or between two distinct shifts in \eqref{eq:shifts}, is a nonzero linear equation in $p_0,v_1,\dots,v_K$ modulo $\ell$. For two shifts with different $h$ the coefficient of $p_0$ is the nonzero difference of the $h$'s; for equal $h$ and different $\epsilon$, some coefficient $(\epsilon_j-\epsilon'_j)(h+K-j)$ is nonzero. All coefficients have absolute value less than $\ell$, so each equation holds with probability $1/\ell$, and the excluded proportion is $O(B^2H^2/P)$. Since $H=B^3$ and $\log P=B^2+o(1)$, this is $O(B^8\rme^{-B^2})$, much smaller than $\alpha^B\ge\exp(-O(B\log B))$. So a cube of primes avoiding all coincidences exists.
+
+Lift its vertices to the primes in $[P/2,P]$ they represent, and let $v_j$ be the difference between the vertex in direction $j$ and the vertex at the origin. Every difference between adjacent vertices in direction $j$ has the same residue as $v_j$ and lies in $[-P/2,P/2]$; since $\ell>P$, it equals $v_j$ as an integer. Walking through the cube gives $p_\epsilon=p_0+\sum\epsilon_jv_j$. Distinct residues imply distinct integers.
+\end{proof}
+
+\subsection{Fixing the contribution of small primes}
+From now on, $\epsilon$ ranges over $\{0,1\}^K$, $|\epsilon|=\sum_j\epsilon_j$, and the $p_\epsilon$ are the \emph{cube primes}. Let
+\[
+\cR=\{r_{\epsilon,h+K}:\ \epsilon\in\{0,1\}^K,\ 1\le h\le H\},\qquad|\cR|=BH=B^4,
+\]
+be the set of \emph{retained shifts}. Let $D_0=\prod_{r<r'\in\cR}|r-r'|$, and let $Q_0$ be the product of the distinct primes dividing $D_0\prod_\epsilon p_\epsilon\prod_{p\le B}p$.
+
+For a prime $p\mid Q_0$ that is not a cube prime, let $e_p\ge1$ be least with $p^{e_p}>|\cR|$, and choose a residue $c_p$ modulo $p^{e_p}$ different from every $-r$, $r\in\cR$. For a cube prime $p=p_\epsilon$, put $e_p=2$ and choose $c_p\equiv s_\epsilon\pmod p$ such that $c_p+r\not\equiv0\pmod{p^2}$ for every $r\in\cR$ and also for $r=r_{\epsilon,j}=p_\epsilon j-s_\epsilon$, $1\le j\le K$; among the $p$ lifts of $s_\epsilon$ at most $|\cR|+K<p$ are excluded. Let $Q=\prod_{p\mid Q_0}p^{e_p}$, and choose $c\pmod Q$ with $c\equiv c_p\pmod{p^{e_p}}$ for all $p\mid Q_0$.
+
+Then for every $n\equiv c\pmod Q$ and every $r\in\cR$, each valuation $v_p(n+r)$ with $p\mid Q$ is determined and less than $e_p$; so the whole contribution of $p$ to $f(n+r)$ is the same for all such $n$. Moreover, every cube prime $p_\epsilon$ divides $n+r_{\epsilon,j}$ exactly once, for $1\le j\le K$ and for $j=h+K$, $h\le H$.
+
+\emph{Sizes.} There are $B^4$ shifts of size $O(HKP)$, so $\log Q_0\ll B^{10}$. Raising exponents is needed only for non-cube primes $p\le|\cR|$ and for cube primes, which adds $O(|\cR|\log|\cR|+B\log P)$ to the logarithm. Hence
+\begin{equation}\label{eq:Qsize}
+\log Q\ll B^{10},\qquad\max_{r\in\cR}|r|\le\exp(O(B^2)).
+\end{equation}
+We also need
+\begin{equation}\label{eq:QstarSize}
+Q^*:=\max_{p\mid Q}p^{e_p}\le\exp(O(B^2)).
+\end{equation}
+Indeed, a non-cube prime $p\le|\cR|$ has $p^{e_p}\le|\cR|p\le|\cR|^2$ by minimality; a non-cube prime $p>|\cR|$ has $e_p=1$ and divides a difference of shifts or is at most $B$; and cube primes give at most $P^2$.
+
+Since $B\le(\log_3X)^2$, \eqref{eq:Qsize} shows that $Q$ and all retained shifts are $(\log X)^{o(1)}$. Moreover $\log Q\ll(\log_3X)^{20}$ while $\log R\gg_C\log X/(\log_2X)^2$, so $Q<R$ and every prime divisor of $Q$ is below $R$.
+
+\emph{The random integer.} Apply Proposition~\ref{prop:covariance} with $\eta=1/100$ and weights $w_p$, with all functions fixed at $X$, and choose $N\in[\sqrt X,X]$ outside $\cE_X$. Let
+\[
+\cI=\{n\in\N:\ N<n\le2N,\ n\equiv c\ (\mathrm{mod}\ Q)\},
+\]
+let $n$ be uniformly distributed on $\cI$, and write $\PP$ and $\EE$ for the corresponding probability and expectation. If $u\in\N$ is coprime to $Q$ and $\psi$ is a $u$-periodic complex function on $\Z$, counting the points of $\cI$ in each residue class modulo $u$ gives
+\begin{equation}\label{eq:equidistQ}
+\EE\,\psi(n)=\frac1u\sum_{j\bmod u}\psi(j)+O\Bigl(\frac{uQ}{N}\|\psi\|_\infty\Bigr).
+\end{equation}
+
+%======================================================================
+\section{Reduction to the contributions of single primes}\label{sec:reduction}
+%======================================================================
+
+This section proves the phase estimate \eqref{eq:phaseprimes} together with the bounds \eqref{eq:Xpbound} and \eqref{eq:Xpvar}.
+
+\subsection{Large prime powers are rare}
+The higher coefficients may be unbounded, so we first discard large proper prime powers on an event of probability $o(1)$, and only then use mean estimates for the remaining coefficients.
+
+For an integer $r$ with $|r|\le N/2$, let $\cF_r$ be the event that $n+r$ is divisible by a proper prime power greater than $Y$. Counting multiples in the full interval and restricting to $\cI$,
+\begin{equation}\label{eq:Fr}
+\PP(\cF_r)\ll Q\sum_{\substack{p^k>Y\\ k\ge2}}p^{-k}\ll QY^{-1/2}.
+\end{equation}
+(Only powers up to $3N$ matter, each with $O(N/p^k)$ multiples. In the last sum, primes above $\sqrt Y$ contribute $O(\sum_{j>\sqrt Y}j^{-2})$; for each of the at most $\sqrt Y$ primes below $\sqrt Y$, the geometric tail from its first power above $Y$ is at most $2/Y$.)
+
+Extend $r_{\epsilon,j}=p_\epsilon j-s_\epsilon$ to all $j\ge1$. For $j\le K+H_+$ these are $o(N)$. Let $\cG$ be the event that none of the numbers $n+r_{\epsilon,j}$, $j\le K+H_+$, is divisible by a proper prime power greater than $Y$. By \eqref{eq:Fr} and a union bound,
+\begin{equation}\label{eq:Gc}
+\PP(\cG^c)\ll B(K+H_+)QY^{-1/2}=o(1),
+\end{equation}
+where $\cG^c$ is the complementary event. Expectations below are always over the uniform distribution on $\cI$; the event $\cG$ is used only to compare bounded exponentials. Define the truncation
+\[
+f_Y(n)=\sum_pw_p\one_{p\mid n}+\sum_p\sum_{\substack{k\ge2\\ p^k\le Y}}a_{p,k}\one_{p^k\mid n}.
+\]
+On $\cG$, $f$ and $f_Y$ agree at all arguments $n+r_{\epsilon,j}$ with $1\le j\le K+H_+$. Whatever the sizes of the coefficients,
+\begin{equation}\label{eq:truncatedsum}
+\sum_p\sum_{\substack{k\ge2\\ p^k\le Y}}|a_{p,k}|\le YS.
+\end{equation}
+
+For $p\mid Q$, counting lifts beyond $p^{e_p}$ gives, uniformly for $|r|\le N/2$,
+\begin{equation}\label{eq:pdividesQ}
+\EE\sum_{\substack{k\ge2\\ p^k\le Y}}|a_{p,k}|\one_{p^k\mid n+r}\le p^{e_p}S_p+O\Bigl(\frac{QYS_p}N\Bigr).
+\end{equation}
+(For $k\le e_p$ use $1\le p^{e_p-k}$; for $k>e_p$ divisibility has probability $0$ or $p^{e_p-k}+O(Q/N)$.) Let $\Sbig(B)=\sum_{p>B}S_p$, which tends to $0$ by \eqref{eq:admissible}. Every prime $p\nmid Q$ exceeds $B$, and for it $p^k\mid n+r$ has probability $p^{-k}+O(Q/N)$; so
+\begin{equation}\label{eq:pnotQ}
+\EE\sum_{\substack{p\nmid Q,\ k\ge2\\ p^k\le Y}}|a_{p,k}|\one_{p^k\mid n+r}\le\Sbig(B)+O\Bigl(\frac{QYS}N\Bigr)=o(1).
+\end{equation}
+
+We also bound $f_Y$ at all shifts up to $K+H_+$. The first powers of primes $p\nmid Q$, $p\le Y$, contribute at most $A+O_C(YQ/N)$ in mean (as $|w_p|\le w_p^2$); those above $Y$ contribute $O_C(1)$ pointwise (an integer up to $3X$ has at most $100\log(3X)/\log X$ prime factors above $Y$); and the primes dividing $Q$ contribute at most $C\omega(Q)$. With \eqref{eq:pdividesQ}--\eqref{eq:pnotQ}, \eqref{eq:Qsize} and \eqref{eq:QstarSize},
+\begin{equation}\label{eq:fYmean}
+\EE|f_Y(n+r)|\ll A+\log(2Q)+Q^*+1\ll A+\exp(c_*B^2)
+\end{equation}
+for a fixed $c_*>0$. All arguments lie in $[1,3N]$, and $YQ/N=o(1)$.
+
+\subsection{The dilation phase}
+For every $x\in\N$, additivity gives $f(px)-f(x)=a_{p,v_p(x)+1}$. Let $m\in\N$ be divisible by $p$. Applying \eqref{eq:Tn} at $m/p$, and using $d\sum_{j\ge1}w_pb^{-j}=dw_p/(b-1)\in\Z$ (recall $(b-1)\mid d$), we obtain
+\[
+d\sum_{j\ge1}\frac{f(m+pj)}{b^j}\equiv d\sum_{j\ge1}\frac{a_{p,v_p(m/p+j)+1}-w_p}{b^j}\pmod1 .
+\]
+Apply this with $p=p_\epsilon$ and $m=n-s_\epsilon$, so that $m+pj=n+r_{\epsilon,j}$. The progression makes $m$ divisible by $p_\epsilon$, and $m>0$ for large $X$. The term with index $j$ on the right vanishes unless $p_\epsilon^2\mid n+r_{\epsilon,j}$; for $j\le K+H$ the progression excludes this.
+
+For $K+H<j\le K+H_+$ we estimate the numerator on $\cG$. If $v_p(n+r_{\epsilon,j})=1$ it is zero; otherwise its absolute value is at most $C$ plus the truncated proper-power block at $p$. Since $e_p=2$ for cube primes, \eqref{eq:pdividesQ} bounds the expectation of its absolute value times $\one_\cG$ by $C+P^2S_p+O(QYS_p/N)$. For $j>K+H_+$, use $|a_{p,k}|\le p^kS_p$ for $k\ge2$, $|a_{p,1}|\le C$ and $p^{v_p(n+r)}\le n+r$: the numerator is $O_{C,S}(1+n+r)$, and the weighted tail is negligible.
+
+Now take the alternating sum over $\epsilon$. For $1\le j\le K$,
+\[
+r_{\epsilon,j}=p_0j+\sum_{i=1}^K(j-i)\epsilon_iv_i
+\]
+does not depend on $\epsilon_j$, so these terms cancel in pairs. Since $B/b^K\le1$, the error in the expected exponential is bounded by a fixed multiple of
+\[
+\PP(\cG^c)+\bigl(1+P^2S+QYS/N\bigr)b^{-H}+\bigl(X+P(K^2+H_+)\bigr)b^{-H_+}=o(1),
+\]
+where the contribution of $\cG^c$ is at most $2\PP(\cG^c)$ because $|e(s)-e(t)|\le2$. Therefore
+\begin{equation}\label{eq:phase}
+\EE\,e\Bigl(d\sum_\epsilon\sum_{h\ge1}(-1)^{|\epsilon|}\frac{f(n+r_{\epsilon,h+K})}{b^{K+h}}\Bigr)=1+o(1).
+\end{equation}
+
+\subsection{Reduction to first powers}
+On $\cG$, replace $f$ by $f_Y$ for $h\le H_+$. By \eqref{eq:fYmean} and \eqref{eq:limits}, truncating the phase at $h\le H$ costs at most
+\[
+O\Bigl(\bigl(A+\exp(O(B^2))\bigr)b^{-H}+\bigl(X+P(K^2+H_+)\bigr)b^{-H_+}\Bigr)=o(1),
+\]
+the second term coming from \eqref{eq:growth}; the exceptional event again costs $o(1)$ by \eqref{eq:Gc}. For the retained shifts, the contributions of the primes $p\mid Q$ are the same for all $n\in\cI$; these involve only powers below $Y$, since their valuations are below $e_p$ and $Q^*<Y$. By \eqref{eq:pnotQ} the remaining proper prime powers can be removed at cost $o(1)$ in mean absolute value. For $p\nmid Q$ define
+\begin{equation}\label{eq:Xp}
+X_p(n)=dw_p\sum_{h=1}^H\sum_\epsilon\frac{(-1)^{|\epsilon|}}{b^{K+h}}\one_{p\mid n+r_{\epsilon,h+K}} .
+\end{equation}
+The deterministic contribution of the primes dividing $Q$ multiplies the exponential in \eqref{eq:phase} by a fixed unit complex number. Removing it, we obtain
+\begin{equation}\label{eq:phaseprimes}
+\Bigl|\EE\,e\Bigl(\sum_{p\nmid Q}X_p(n)\Bigr)\Bigr|=1+o(1).
+\end{equation}
+
+\emph{Properties of $X_p$.} For $p\nmid Q$ all retained shifts are distinct modulo $p$ (since $p\nmid D_0$), so at most one of the indicators in \eqref{eq:Xp} is nonzero, and
+\begin{equation}\label{eq:Xpbound}
+|X_p|\le\frac{dC}{b^{K+1}}.
+\end{equation}
+For $n$ uniform modulo $p$, $X_p$ has mean $0$, because each indicator has mean $1/p$ and $\sum_\epsilon(-1)^{|\epsilon|}=0$. Since two distinct shifts cannot both be roots modulo $p$, the second moment is
+\begin{equation}\label{eq:Xpvar}
+\sigma_p^2=\frac{d^2w_p^2B}{p\,b^{2K}}\sum_{h=1}^Hb^{-2h}=\frac{d^2w_p^2(1-b^{-2H})}{(b^2-1)B^\gamma p},
+\end{equation}
+using $B/b^{2K}=2^{K(1-2\beta)}=B^{-\gamma}$.
+
+%======================================================================
+\section{The independent model and the contradiction}\label{sec:contradiction}
+%======================================================================
+
+\subsection{Removing the large primes}
+Let $\cP_1=\{p\le R:p\nmid Q\}$.
+
+\emph{Primes in $(R,Y]$.} For distinct primes $p,q$ in this range, the complete-residue average of $X_pX_q$ modulo $pq$ is the product of the means, which is $0$; for $p=q$ it is $\sigma_p^2$. Applying \eqref{eq:equidistQ} to each pair (period at most $Y^2$, at most $Y^2$ pairs, $\|X_pX_q\|_\infty\le1$) and Mertens' theorem,
+\[
+\EE\Bigl|\sum_{R<p\le Y}X_p\Bigr|^2\ll\frac1{B^\gamma}\sum_{R<p\le Y}\frac1p+\frac{QY^4}N\ll\frac{\log A+1}{B^\gamma}+\frac{QY^4}N=o(1),
+\]
+since $\sum_{R<p\le Y}1/p=\log(\log Y/\log R)+o(1)\le2\log A$.
+
+\emph{Primes above $Y$.} These are handled by Proposition~\ref{prop:covariance} (with $\eta=1/100$, so $X^\eta=Y$). Put
+\[
+\cU_h=b^{-K}\sum_\epsilon(-1)^{|\epsilon|}\bigl(V_X(n+r_{\epsilon,h+K})-m_X(N)\bigr);
+\]
+the mean $m_X(N)$ cancels in the alternating sum, so $\sum_{p>Y}X_p=d\sum_{h=1}^Hb^{-h}\cU_h$. In $\EE|\cU_h|^2$ the $B$ diagonal terms contribute $O_C(B/b^{2K})=O_C(B^{-\gamma})$, and the $B^2$ off-diagonal terms contribute $O_C(B^2b^{-2K}(\log X)^{-\kappa})$ by \eqref{eq:covariance} (the shifts are distinct and of size $(\log X)^{o(1)}$, and $Q\le(\log X)^\kappa$). Since $\gamma\ge1$,
+\[
+\EE|\cU_h|^2\ll_CB^{-\gamma}+B^{1-\gamma}(\log X)^{-\kappa}=o(1),
+\]
+uniformly for $h\le H$, and by the triangle inequality in $L^2$,
+\[
+\Bigl\|\sum_{p>Y}X_p\Bigr\|_2\le d\sum_{h=1}^Hb^{-h}\|\cU_h\|_2=o(1).
+\]
+Since $|e(s)-e(t)|\le2\pi|s-t|$, \eqref{eq:phaseprimes} implies
+\begin{equation}\label{eq:phaseP1}
+\Bigl|\EE\,e\Bigl(\sum_{p\in\cP_1}X_p\Bigr)\Bigr|=1+o(1).
+\end{equation}
+
+\subsection{Comparison with an independent model}
+For $p\in\cP_1$, let $Z_p$ have the distribution of $X_p(n)$ when $n$ is uniform modulo $p$, with the $Z_p$ independent for different $p$. Put
+\[
+\Sigma_X=\sum_{p\in\cP_1}X_p,\qquad\Sigma_Z=\sum_{p\in\cP_1}Z_p.
+\]
+Then $\EE Z_p=0$, $\EE Z_p^2=\sigma_p^2$ and $|Z_p|\le dC/b^{K+1}$. For a real random variable $W$ we call $s\mapsto\EE\,e(sW)$ its characteristic function; we compare those of $\Sigma_X$ and $\Sigma_Z$ at $s=1$ by matching moments up to the even order $\nu$.
+
+For an ordered $m$-tuple of primes of $\cP_1$ (repetitions allowed), the product of the corresponding $X_p$ is periodic with period at most $R^m$, coprime to $Q$, and has supremum norm at most $1$ for large $X$ by \eqref{eq:Xpbound}. By the Chinese remainder theorem its complete-residue mean equals the corresponding mixed moment of the independent $Z_p$, including all repeated indices. Formula \eqref{eq:equidistQ}, summed over the at most $R^m$ tuples, gives
+\begin{equation}\label{eq:moments}
+|\EE\Sigma_X^m-\EE\Sigma_Z^m|\ll\frac{QR^{2m}}N\qquad(1\le m\le\nu),
+\end{equation}
+and therefore, by \eqref{eq:R2M}, \eqref{eq:Qsize} and $N\ge X^{1/2}$,
+\[
+\sum_{m=0}^\nu\frac{(2\pi)^m}{m!}|\EE\Sigma_X^m-\EE\Sigma_Z^m|\ll\frac{QR^{2\nu}}N=o(1).
+\]
+
+\emph{Tails of the Taylor expansion.} Since $Z_p$ is small, has mean $0$ and $\rme^x\le1+x+x^2$ for $|x|\le1$, we have $\EE\exp(\pm2\pi\rme Z_p)\le\exp(O_{C,d}(\sigma_p^2))$. Independence and $\sum_{p\in\cP_1}w_p^2/p\le A$ give
+\begin{equation}\label{eq:expmoment}
+\EE\exp(\pm2\pi\rme\,\Sigma_Z)\le\exp\Bigl(O_{C,d}\Bigl(\frac A{B^\gamma}\Bigr)\Bigr).
+\end{equation}
+For real $x$ and even $\nu$, $(2\pi\rme|x|)^\nu/\nu!\le\exp(2\pi\rme|x|)$, that is,
+\[
+\frac{(2\pi)^\nu|x|^\nu}{\nu!}\le\rme^{-\nu}\bigl(\exp(2\pi\rme x)+\exp(-2\pi\rme x)\bigr).
+\]
+Taking expectations and using \eqref{eq:expmoment}, the remainder in the Taylor expansion of $\EE\,e(\Sigma_Z)$ to degree $\nu-1$, which is at most $(2\pi)^\nu\EE|\Sigma_Z|^\nu/\nu!$, is $O(\exp(-\nu+O(A/B^\gamma)))=o(1)$, because $\nu\ge2A$ and $A/B^\gamma=o(A)$. Since $\nu$ is even, $\EE|\Sigma_X|^\nu=\EE\Sigma_X^\nu$ and $\EE|\Sigma_Z|^\nu=\EE\Sigma_Z^\nu$; so by \eqref{eq:moments} (and $(2\pi)^\nu/\nu!\le\rme^{2\pi}$) the remainder for $\Sigma_X$ is at most that for $\Sigma_Z$ plus $O(QR^{2\nu}/N)$, which is $o(1)$. Comparing the two Taylor polynomials term by term,
+\begin{equation}\label{eq:charcomp}
+\EE\,e(\Sigma_X)-\EE\,e(\Sigma_Z)=o(1).
+\end{equation}
+With \eqref{eq:phaseP1}, this gives $|\EE\,e(\Sigma_Z)|=1+o(1)$.
+
+\subsection{The variance tends to infinity}
+The primes dividing $Q$ contribute little to $A(X)$: by \eqref{eq:Qsize} and Mertens' theorem,
+\begin{equation}\label{eq:Qprimes}
+\sum_{p\mid Q}\frac{w_p^2}p\le C^2\sum_{p\mid Q}\frac1p\ll_C1+\log\log Q\ll_C1+\log B .
+\end{equation}
+Also, since $\log R=\log X/A^2$,
+\begin{equation}\label{eq:largeA}
+A(X)-A(R)\le C^2\sum_{R<p\le X}\frac1p\le2C^2\log A+O_C(1).
+\end{equation}
+Combining \eqref{eq:Xpvar}, \eqref{eq:Qprimes}, \eqref{eq:largeA} and \eqref{eq:limits} (note $\log B\le\log A$),
+\begin{equation}\label{eq:variance}
+\sum_{p\in\cP_1}\sigma_p^2=\frac{d^2(1-b^{-2H})}{(b^2-1)B^\gamma}\bigl(A-O_C(\log A+1)\bigr)\longrightarrow\infty .
+\end{equation}
+
+Finally we pass from variance to the characteristic function. Let $Z'_p$ be an independent copy of $Z_p$. Since $|Z_p-Z'_p|=o(1)$ uniformly, there is an absolute constant $c_0>0$ with $1-\cos(2\pi u)\ge c_0u^2$ for every value $u$ of $Z_p-Z'_p$, once $X$ is large. Hence
+\[
+|\EE\,e(Z_p)|^2=\EE\cos\bigl(2\pi(Z_p-Z'_p)\bigr)\le1-c_0\EE(Z_p-Z'_p)^2=1-2c_0\sigma_p^2,
+\]
+and by independence, for a fixed $c_1>0$,
+\[
+|\EE\,e(\Sigma_Z)|=\prod_{p\in\cP_1}|\EE\,e(Z_p)|\le\exp\Bigl(-c_1\sum_{p\in\cP_1}\sigma_p^2\Bigr)\longrightarrow0
+\]
+by \eqref{eq:variance}. This contradicts $|\EE\,e(\Sigma_Z)|=1+o(1)$. So $A(X)$ cannot tend to infinity when $\cL_b(a)$ is rational. Together with Proposition~\ref{prop:summable} and the trivial direction, this proves Theorem~\ref{thm:main}.
+
+%======================================================================
+\section{Periodicity and rational relations}\label{sec:consequences}
+%======================================================================
+
+\begin{proof}[Proof of Corollary~\ref{cor:periodic}]
+If the increments $a_{p,k}=f(p^k)-f(p^{k-1})$ have finite support, then $f=\sum a_{p,k}\one_{p^k\mid n}$ is a finite sum of periodic indicators, hence periodic. Conversely, suppose $f$ has period $M$; then $f(n)=f(M)$ for every multiple $n$ of $M$. For $p\nmid M$, additivity gives $f(Mp^k)=f(M)+f(p^k)$, while periodicity gives $f(Mp^k)=f(M)$; so $f(p^k)=0$ for all $k$. If $p\mid M$, write $M=p^em$ with $p\nmid m$. For $j\ge e$ the number $mp^j$ is a multiple of $M$, so $f(m)+f(p^j)=f(mp^j)=f(M)=f(m)+f(p^e)$, and $f(p^j)=f(p^e)$. So only the finitely many increments with $p\mid M$ and $k\le v_p(M)$ can be nonzero. Theorem~\ref{thm:main} and \eqref{eq:lambert} now give the equivalence.
+\end{proof}
+
+Admissible arrays are closed under integer linear combinations, and $\cL_b$ is linear. Theorem~\ref{thm:main} therefore gives:
+
+\begin{proposition}\label{prop:relations}
+Let $a^{(1)},\dots,a^{(s)}$ be admissible arrays and $c_1,\dots,c_s$ rational numbers. Then
+\begin{equation}\label{eq:relations}
+\sum_{i=1}^sc_i\,\cL_b\bigl(a^{(i)}\bigr)\in\Q\iff\sum_{i=1}^sc_ia^{(i)}\ \text{has finite support},
+\end{equation}
+equivalently, if and only if the additive function with increments $\sum_ic_ia^{(i)}$ is periodic. In particular, admissible arrays with pairwise disjoint infinite supports have Lambert values that are linearly independent over $\Q$ together with $1$.
+\end{proposition}
+
+\begin{proof}
+Clear denominators to reduce to integer $c_i$, and apply Theorem~\ref{thm:main} and Corollary~\ref{cor:periodic} to the admissible array $\sum_ic_ia^{(i)}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:independence}]
+The increments of $\Omega_r$ at every prime are $k^r-(k-1)^r$; the first is $1$. For each fixed $r$,
+\[
+\sum_{k\ge2}\frac{k^r-(k-1)^r}{p^k}\ll_r\sum_{k\ge2}\frac{k^{r-1}}{p^k}\ll_r\frac1{p^2}
+\]
+(replace $p^{-(k-2)}$ by $2^{-(k-2)}$), so $\Omega_r$ satisfies \eqref{eq:admissible}; so does $\omega$, whose only nonzero increments are $a_{p,1}=1$.
+
+Consider $u\,\omega+\sum_{r=1}^mv_r\Omega_r$ with integers $u,v_r$, and let $P_0(t)=\sum_{r=1}^mv_rt^r$. At every prime its increments are
+\[
+u+P_0(1)\ (k=1),\qquad P_0(k)-P_0(k-1)\ (k\ge2).
+\]
+If some $v_r\ne0$, then $P_0$ is a nonconstant polynomial, so $P_0(k)-P_0(k-1)$ is a nonzero polynomial in $k$ and is nonzero for all but finitely many $k$; the support is infinite. If all $v_r=0$ but $u\ne0$, the first increment is nonzero at every prime. By \eqref{eq:relations}, there is no nontrivial rational relation among the given numbers and $1$.
+\end{proof}
+
+\begin{remark}
+The proof uses the summability in \eqref{eq:admissible} only through $\Sbig(B)\to0$; no rate of decay is needed.
+\end{remark}
+
+%======================================================================
+\appendix
+\section{Numerical checks}\label{app:verification}
+%======================================================================
+
+The accompanying repository contains Python scripts (standard library only) checking the elementary ingredients of the proof; \texttt{python3 verification/run\_all.py} runs them. They test: the Lambert identity \eqref{eq:lambert} and the growth bound \eqref{eq:growth}; the integrality of $T(n)$; the values, mean and conditional means of the kernel $\Theta_m$; the tail bound \eqref{eq:tailbound} and the divisibility used in Step~5 of Proposition~\ref{prop:summable}; the identity $g_\cB=\sum\mu(d)$ and \eqref{eq:equidist} numerically; the existence of prime cubes with distinct shifts for $K\le4$; the progression of Section~\ref{sec:parameters} on a small cube; the dilation congruence of Section~\ref{sec:reduction} exactly, for finite-support arrays; the mean and the second moment \eqref{eq:Xpvar} of $X_p$; the inequalities of Section~\ref{sec:contradiction}; the limits \eqref{eq:limits}; and the facts used for the corollaries. These checks are not part of the proof.
+
+%======================================================================
+\section*{Declarations}
+%======================================================================
+\textbf{Author contributions.} The author is the sole author and is responsible for the mathematical content, computational verification, interpretation, writing and final approval of the manuscript.\\
+\textbf{AI assistance.} Generative AI tools assisted with mathematical exploration, exposition and manuscript preparation. The author is responsible for the final manuscript.\\
+\textbf{Funding.} No external funding was received for this work.\\
+\textbf{Competing interests.} The author declares no competing interests.\\
+\textbf{Data availability.} Not applicable; this article presents theoretical results. The verification scripts are available at \url{https://github.com/ramanujamath/additive-functions-rationality-periodicity}.
+
+\begin{thebibliography}{6}
+
+\bibitem{DuverneyTachiya}
+D.~Duverney and Y.~Tachiya, Refinement of the Chowla--Erd\H{o}s method and linear independence of certain Lambert series, \emph{Forum Math.} \textbf{31} (2019), 1557--1566.
+
+\bibitem{Erdos}
+P.~Erd\H{o}s, On the irrationality of certain series, \emph{Math. Student} \textbf{36} (1968), 222--226.
+
+\bibitem{LucaTachiya}
+F.~Luca and Y.~Tachiya, Irrationality of Lambert series associated with a periodic sequence, \emph{Int. J. Number Theory} \textbf{10} (2014), 623--636.
+
+\bibitem{MV}
+H.~L. Montgomery and R.~C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge Studies in Advanced Mathematics~97, Cambridge University Press, 2007.
+
+\bibitem{Pratt}
+K.~Pratt, The irrationality of an infinite series involving $\omega(n)$ under a prime tuples conjecture, \emph{J. Number Theory} \textbf{276} (2025), 57--71.
+
+\bibitem{TT}
+T.~Tao and J.~Ter\"av\"ainen, Quantitative correlations and some problems on prime factors of consecutive integers, arXiv:2512.01739, 2025.
+
+\end{thebibliography}
+
+\end{document}
